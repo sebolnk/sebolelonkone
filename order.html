@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        nav {
+            background: #333;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="order.html">Order</a>
+    <a href="login.html">Login</a>
+</nav>
+
+<div class="container">
+    <h2>Place Your Order</h2>
+
+    Name:<br>
+    <input type="text"><br><br>
+
+    Address:<br>
+    <input type="text"><br><br>
+
+    Phone Number:<br>
+    <input type="text"><br><br>
+
+    Email:<br>
+    <input type="email"><br><br>
+
+    <table border="1">
+        <tr>
+            <th>Item #</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Select</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>2-Cup Prep Bowl</td>
+            <td>M110</td>
+            <td><input type="number" class="qty" data-price="110" min="0" value="0"></td>
+            <td><input type="checkbox" class="item"></td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>1-Qt Storage Container</td>
+            <td>M115</td>
+            <td><input type="number" class="qty" data-price="115" min="0" value="0"></td>
+            <td><input type="checkbox" class="item"></td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Measuring Cup Set</td>
+            <td>M220</td>
+            <td><input type="number" class="qty" data-price="220" min="0" value="0"></td>
+            <td><input type="checkbox" class="item"></td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>1-Gallon Container</td>
+            <td>M125</td>
+            <td><input type="number" class="qty" data-price="125" min="0" value="0"></td>
+            <td><input type="checkbox" class="item"></td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>Spatula Set</td>
+            <td>M170</td>
+            <td><input type="number" class="qty" data-price="170" min="0" value="0"></td>
+            <td><input type="checkbox" class="item"></td>
+        </tr>
+    </table>
+
+    <br>
+
+    <h3>Select Payment Method</h3>
+    <input type="radio" name="payment"> Cash<br>
+    <input type="radio" name="payment"> Mpesa<br>
+    <input type="radio" name="payment"> Ecocash<br><br>
+
+    <h3>Delivery Fee: M30</h3>
+    <h3 id="total">Total: M0</h3>
+<button onclick="submitOrder()">Place Order</button>
+
+   
+</div>
+
+<script>
+function calculateTotal() {
+    let total = 0;
+    let deliveryFee = 30;
+
+    let quantities = document.querySelectorAll(".qty");
+    let checkboxes = document.querySelectorAll(".item");
+
+    for (let i = 0; i < quantities.length; i++) {
+        let qty = parseInt(quantities[i].value) || 0;
+        let price = parseFloat(quantities[i].dataset.price);
+
+        if (checkboxes[i].checked) {
+            total += qty * price;
+        }
+    }
+
+    if (total > 0) {
+        total += deliveryFee;
+    }
+
+    document.getElementById("total").innerText = "Total: M" + total;
+}
+
+// Auto update
+document.querySelectorAll(".qty, .item").forEach(input => {
+    input.addEventListener("input", calculateTotal);
+});
+
+function goToPayment() {
+    alert("Proceeding to payment...");
+}
+</script>
+
+</body>
+</html>
